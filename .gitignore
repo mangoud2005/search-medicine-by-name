@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Environments
+.venv/
+venv/
+
+# Dataset files (health data, not for the repo)
+*.xlsx
+*.xls
+*.csv
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store

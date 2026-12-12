@@ -1,74 +1,40 @@
+# Search Medicine by Name
 
-# 💊 Search Medicine by Name
+A small desktop tool for pharmacy stock: load the ministry's Excel workbook, type a medicine name, and see how much of it each branch has, what it is worth, and the price.
 
-A Python desktop application that allows users to search for medicine information by name using a searchable dataset provided by the Egyptian Health Insurance Organization.
+Written for the Egyptian Health Insurance Organization's monthly stock sheets, which arrive as one Excel file with a separate sheet per governorate or zone.
 
----
+## How it works
 
-## 🧠 Project Idea
+1. Click **open file** and pick the `.xlsx` workbook.
+2. The app reads 24 named sheets and concatenates them into one table, then sorts it by medicine name.
+3. Type a medicine name in the search box and click **search**. For every branch that stocks it you get the total quantity, the total value, the unit price and the month.
 
-This project helps users quickly find information about medicines by entering their names. The program reads and analyzes a dataset containing medicine details and displays the matching results using a simple graphical interface.
+The sheet names are matched exactly, so the workbook has to use the same ones, in Arabic: القاهرة، شمال غرب الدلتا، شمال شرق، الجيزة، وسط الصعيد، جنوب الصعيد، كفر الشيخ، بنى سويف، القليوبية، البحيرة، الغربية، دمياط، المنيا، سوهاج، الشرقية، الفيوم، المنوفية، اسوان، مدينة نصر، 6اكتوبر، اورام م.نصر، الوادي الجديد، شمال سينا، البحر الاحمر.
 
----
+The columns it relies on are `الدواء` (medicine), `الفرع` (branch), `الكمية` (quantity), `القيمة` (value), `السعر` (price) and `الشهر` (month).
 
-## 🛠️ Tools & Technologies Used
-
-- **Python** – Core language used for logic and data processing  
-- **pandas** – For reading, cleaning, and analyzing the dataset  
-- **tkinter** – For creating the GUI interface  
-- **PyCharm** – Development environment  
-- **Excel/CSV/Text** – The dataset can be in any common tabular format (e.g., `.csv`, `.xlsx`, `.txt`)
-
----
-
-## 📂 Data Source
-
-- **Provided by**: Egyptian Health Insurance Organization  
-- **Contains**: Medicine name, price, company, concentration, and other useful fields.
-
----
-
-## 🚀 Features
-
-1. Load and read medicine data from Excel, CSV, or text file.
-2. Clean and preprocess the data using pandas.
-3. User-friendly GUI to:
-   - Enter a medicine name
-   - View matching results instantly
-4. Display full medicine details: name, price, manufacturer, etc.
-
----
-
-## 🖥️ How to Run
+## Run it
 
 ```bash
-# Run the script
-python search_medicine_gui.py
+pip install pandas openpyxl
+python main.py
 ```
 
-- A GUI window will appear
-- Type a medicine name in the input field
-- Results will be shown in the app window
+Then use **open file** to load a workbook. `openpyxl` is needed for pandas to read `.xlsx` files.
 
----
+## Stack
 
-## 📈 Example Screenshot
+- Python 3
+- pandas for reading and aggregating the workbook
+- Tkinter for the window
 
-Here’s how the app looks:
+## Notes
 
-![App Screenshot](screenshot.png)
-![App Screenshot](screenshot2.png)
----
+- The workbook is not part of this repository: it contains real stock and price data, so it is git-ignored (`*.xlsx`). Bring your own copy.
+- The window is fixed at 1000x1500, which suits a large screen.
 
-## 📎 Data License
+## Screenshots
 
-The data is sourced from publicly available documents from the Egyptian Health Insurance Authority.  
-*(No direct data file included in this repo)*
-
----
-
-## 📬 Contact
-
-For questions, suggestions, or collaborations:  
-- 💼 LinkedIn: www.linkedin.com/in/abdulrahman-mangoud-408ab21a5
-- 💻 GitHub: https://github.com/mangoud2005
+![App](screenshot.png)
+![Results](screenshot2.png)
